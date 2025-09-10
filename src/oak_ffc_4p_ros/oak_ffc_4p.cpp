@@ -269,11 +269,10 @@ void FFC4PDriver::GrabImg() {
   }
 
   if (this->module_config_.sharpness_calibration_mode) {
-    // for (auto& image_node : this->image_pub_node_) {
-    //   cv_img.image = image_node.second.image;
-    //   image_node.second.ros_publisher_ptr->publish(
-    //       cv_img.toCompressedImageMsg());
-    // }
+    for (auto& image_node : this->image_pub_node_) {
+      cv_img.image = image_node.second.image;
+      image_node.second.ros_publisher_ptr->publish(cv_img.toImageMsg());
+    }
   } else {
     for (auto& image_node : this->image_pub_node_) {
       image_node.second.image.copyTo(
@@ -287,11 +286,11 @@ void FFC4PDriver::GrabImg() {
     }
     this->expose_time_publisher_.publish(expose_time_msg);
   }
-  if (this->module_config_.sharpness_calibration_mode) {
-    for (auto& image_node : image_pub_node_) {
-      this->ShowImg(image_node.second, host_time_now);
-    }
-  }
+  // if (this->module_config_.sharpness_calibration_mode) {
+  //   for (auto& image_node : image_pub_node_) {
+  //     this->ShowImg(image_node.second, host_time_now);
+  //   }
+  // }
 }
 
 // TODO fps counter
