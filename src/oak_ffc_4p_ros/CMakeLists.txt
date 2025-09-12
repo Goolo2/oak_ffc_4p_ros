@@ -44,10 +44,8 @@ include_directories(
 )
 
 link_directories(
-  /root/3rd_party/depthai-core-v2.26.0/build/
-  /root/3rd_party/XLink/build
-  /root/3rd_party/spdlog-1.8.2/build
-  /root/3rd_party/fmt-7.1.3/build
+  /usr/local/include/depthai/build/
+  /usr/local/include/XLink/build
 )
 
 add_executable(${PROJECT_NAME}_test test.cpp)
@@ -55,9 +53,8 @@ add_executable(${PROJECT_NAME}_test test.cpp)
 target_link_libraries(${PROJECT_NAME}_test
   ${catkin_LIBRARIES}
   ${OpenCV_LIBRARIES}
+  depthai::core
   depthai::opencv
-  depthai-core
-  XLink
   spdlog
   fmt::fmt
   pthread
@@ -66,8 +63,8 @@ target_link_libraries(${PROJECT_NAME}_test
 target_include_directories(${PROJECT_NAME}_test PUBLIC
   ${catkin_INCLUDE_DIRS}
   ${OpenCV_INCLUDE_DIRS}
-  /root/3rd_party/depthai-core-v2.26.0/build/install/include
-  /root/3rd_party/XLink/build/install/include
+  /usr/local/include/depthai/build/install/include
+  /usr/local/include/XLink/build/install/include
 )
 
 add_library(${PROJECT_NAME}_lib STATIC
@@ -77,9 +74,8 @@ add_library(${PROJECT_NAME}_lib STATIC
 target_link_libraries(${PROJECT_NAME}_lib
   ${catkin_LIBRARIES}
   ${OpenCV_LIBRARIES}
+  depthai::core
   depthai::opencv
-  depthai-core
-  XLink
   spdlog
   fmt::fmt
   pthread
@@ -92,5 +88,6 @@ target_link_libraries(${PROJECT_NAME}_node
   ${PROJECT_NAME}_lib
   ${catkin_LIBRARIES}
   ${OpenCV_LIBRARIES}
+  depthai::core
   depthai::opencv
 )
